@@ -1,0 +1,15 @@
+import NonlinearSplitSA3
+
+#print axioms NonlinearSplitSA3.NonlinearSplit.bernstein3Ok_sound
+#print axioms NonlinearSplitSA3.NonlinearSplit.nonlinear_charge_bound_169_25
+#print axioms NonlinearSplitSA3.NonlinearSplit.nonlinear_telescoping_169_25
+#print axioms NonlinearSplitSA3.NonlinearSplit.universal_nonlinear_lower_bound
+#print axioms NonlinearSplitSA3.NonlinearSplit.strict_linear_vs_nonlinear_separation
+#print axioms NonlinearSplitSA3.SA3Hierarchy.sa2_elimination
+#print axioms NonlinearSplitSA3.SA3Hierarchy.sa2_saddle_witness
+#print axioms NonlinearSplitSA3.SA3Hierarchy.sa2_exact_table
+#print axioms NonlinearSplitSA3.SA3Hierarchy.sa2_strict_mono_int
+#print axioms NonlinearSplitSA3.SA3Hierarchy.sa2_strictly_below_round0_int
+#print axioms NonlinearSplitSA3.SA3Hierarchy.upper35_sum_identity
+#print axioms NonlinearSplitSA3.SA3Hierarchy.sa3_affine_upper_7776_20165
+#print axioms NonlinearSplitSA3.SA3Hierarchy.sa3_refutation_and_hierarchy_chain

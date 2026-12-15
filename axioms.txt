@@ -1,0 +1,25 @@
+'NonlinearSplitSA3.NonlinearSplit.bernstein3Ok_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.NonlinearSplit.nonlinear_charge_bound_169_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.NonlinearSplit.nonlinear_telescoping_169_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.NonlinearSplit.universal_nonlinear_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.NonlinearSplit.strict_linear_vs_nonlinear_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_saddle_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_exact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_strict_mono_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_strictly_below_round0_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.upper35_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa3_affine_upper_7776_20165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa3_refutation_and_hierarchy_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

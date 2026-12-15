@@ -1,0 +1,7 @@
+name = "NonlinearSplitSA3"
+version = "1.0.0"
+defaultTargets = ["NonlinearSplitSA3"]
+
+[[lean_lib]]
+name = "NonlinearSplitSA3"
+moreLeanArgs = ["-DautoImplicit=false"]

@@ -1,0 +1,278 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title[Nonlinear Dyadic Split Potential $169/25 < 34/5$ and the Sherali--Adams Hierarchy]{%
+Breaking the Linear Dyadic Split Barrier ($169/25 < 34/5 < 7$) via Piecewise-Linear\\
+Telescoping Potentials and Exact Multi-Round Sherali--Adams Refutation\\
+of $H_k$ Progression-Free Hypergraphs}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 05D10, 90C05, 68V20}
+\keywords{Erd\H{o}s Problem \#142, dyadic splits, nonlinear telescoping potential, Bernstein positivity, Sherali--Adams hierarchy, linear programming duality, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Anomalies~\#14 and~\#27 of the High-Strangeness Frontier of Erd\H{o}s Problem~\#142
+in a standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{NonlinearSplitSA3}), establishing
+two exact rational breakthroughs in linear-programming relaxations and dyadic-split charging:
+\begin{enumerate}
+  \item \textbf{Breaking the Linear-Potential Optimality Barrier ($169/25 = 6.76 < 34/5 = 6.80 < 7$; Theorems~\ref{thm:phi4} and~\ref{thm:nl-lb}):}
+  In our companion Pillar~11 formalization (\texttt{SplitDecoupling}), we proved that $34/5 = 6.80$ is the
+  \emph{exact sharp optimum} over all linear telescoping potentials $\Phi(x) = A x$ in the
+  \texttt{three\_part\_splits} axiom system. Here we shatter that linear barrier \emph{with zero new
+  combinatorial axioms} by constructing an explicit continuous $4$-piece rational potential $\phi_4 : \Q \to \Q$
+  with knots $(0, 0), (1/2, 1), (7/10, 701/500), (4/5, 8/5), (1, 9/5)$. Using a kernel-checked partition
+  into $64$ affine modes ($141$ intervals, $282$ degree-$3$ Bernstein polynomials), we certify
+  \[
+    l \;\le\; \phi_4(b) - \phi_4(c) + \frac{169}{25}\cdot\frac{2d}{4 - d}
+    \qquad\Longrightarrow\qquad
+    \sum_{j=0}^{N} L_j \;\le\; \frac{9}{5} + \frac{169}{25}\,\Delta
+  \]
+  (\id{nonlinear_charge_bound_169_25}, \id{nonlinear_telescoping_169_25}), preserving the exact
+  $9/5$ intercept. Conversely, a closed two-step cycle proves that \emph{every} function $\Phi : \Q \to \Q$
+  (even discontinuous) requires $C \ge 487{,}729/72{,}240 \approx 6.751509$
+  (\id{universal_nonlinear_lower_bound}), trapping the true continuum nonlinear optimum inside an
+  interval of width $< 0.0085$.
+
+  \item \textbf{Exact Closed-Form Round-2 $\mathrm{SA}_2(H_k)$ Law and Pure-Kernel Round-3 $\mathrm{SA}_3(H_3)$ Dual Certificate (Theorems~\ref{thm:sa2} and~\ref{thm:sa3}):}
+  For every progression length $k \ge 3$, we prove the exact rational Round-2 Sherali--Adams
+  saddle density
+  \[
+    R_k \;=\; \frac{(k-1)(k^2 - 3k + 3)}{k^3 - 3k^2 + 5k - 2}
+  \]
+  (\id{sa2_elimination}, \id{sa2_saddle_witness}), establishing $R_3 = 6/13$, $R_4 = 21/34$
+  (correcting a Dossier typographical error $21/26$ by an exact gap of $42/221$), $R_5 = 52/73$,
+  $R_6 = 105/136$, $R_7 = 186/229$, strict monotonicity in $k$ (\id{sa2_strict_mono_int}), and strict
+  improvement over Round-0 $(k-1)/k$ (\id{sa2_strictly_below_round0_int}). At Round~3 for $k=3$,
+  we symbolically replay a $35$-row affine Sherali--Adams dual certificate inside Lean's kernel,
+  proving $7{,}776 - 20{,}165\,a - 54\,y_{\{0,2,11,23\}} \ge 0$ and therefore
+  $\mathrm{SA}_3(H_3) \le 7{,}776/20{,}165 \approx 0.385619 < 6/13$
+  (\id{upper35_sum_identity}, \id{sa3_affine_upper_7776_20165}), strictly bracketing the Round-3
+  limit inside $[952/2{,}475,\, 7{,}776/20{,}165]$ (width $< 0.000972$).
+\end{enumerate}
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work establishes exact bounds on dyadic-split telescoping potentials and
+Sherali--Adams linear-programming relaxations.
+\end{abstract}
+
+\maketitle
+
+\section{Breaking the Linear Dyadic Split Barrier ($169/25 < 34/5 < 7$)}
+
+In the \texttt{three\_part\_splits} charging framework, each dyadic shell transition
+$(d, b, c, l) \in \Q^4$ satisfies the system
+\begin{equation}
+  0 \le d < 2,\quad 0 \le b \le 1,\quad 0 \le c \le 1,\quad
+  (2 - d)c \le b + 2d,\quad l \le \frac{4}{5},\quad l \le b + d.
+  \label{eq:split-axioms}
+\end{equation}
+In our companion formalization (\texttt{SplitDecoupling}), we showed that among all linear potentials
+$\Phi(x) = A x$, the optimal constant in $l \le \Phi(b) - \Phi(c) + C\cdot\frac{2d}{4-d}$ is
+\emph{exactly} $(A, C) = (2, 34/5 = 6.80)$, realized tightly at $(d, b, c, l) = (3/5, 1/5, 1, 4/5)$.
+Crucially, however, any telescoping sum $\sum_{j=0}^{N-1} (\Phi(b_{j+1}) - \Phi(b_j)) = \Phi(b_N) - \Phi(b_0)$
+requires \emph{no linearity} of $\Phi$---only a bounded range on $[0, 1]$.
+
+\begin{definition}[Four-Piece Rational Potential $\phi_4$]
+Define $\phi_4 : \Q \to \Q$ to be the continuous piecewise-linear interpolation through the five
+rational knots $(0, 0)$, $(1/2, 1)$, $(7/10, 701/500)$, $(4/5, 8/5)$, and $(1, 9/5)$:
+\[
+  \phi_4(x) \;=\;
+  \begin{cases}
+    2x, & x \le \tfrac{1}{2}, \\[2pt]
+    \tfrac{201}{100}x - \tfrac{1}{200}, & \tfrac{1}{2} < x \le \tfrac{7}{10}, \\[2pt]
+    \tfrac{199}{100}x + \tfrac{9}{1000}, & \tfrac{7}{10} < x \le \tfrac{4}{5}, \\[2pt]
+    x + \tfrac{4}{5}, & \tfrac{4}{5} < x.
+  \end{cases}
+\]
+Note that $\phi_4(0) = 0$, $\phi_4(1) = 9/5$, and $\phi_4(x) \in [0, 9/5]$ for all $x \in [0, 1]$.
+\end{definition}
+
+\begin{theorem}[Nonlinear Dyadic Split Charge Bound and Telescoping ($169/25 = 6.76$)]
+\label{thm:phi4}
+For all $d, b, c, l \in \Q$ satisfying~\eqref{eq:split-axioms} (\id{nonlinear_charge_bound_169_25}),
+\begin{equation}
+  l \;\le\; \phi_4(b) - \phi_4(c) + \frac{169}{25}\cdot\frac{2d}{4 - d}.
+  \label{eq:nl-charge}
+\end{equation}
+Consequently, for every sequence $(d_j, b_j, L_j)$ obeying the shell axioms with initial shell bound
+$L_0 \le \frac{9}{5} - \phi_4(b_0) + \frac{169}{25}\Delta_0$ (\id{nonlinear_telescoping_169_25}),
+\[
+  \sum_{j=0}^{N} L_j \;\le\; \frac{9}{5} + \frac{169}{25}\left(\Delta_0 + \sum_{j=0}^{N-1} \frac{2d_j}{4 - d_j}\right).
+\]
+\end{theorem}
+
+\begin{proof}[Kernel-checked Bernstein certificate architecture]
+For fixed $d \in [0, 2)$, eliminating $l = \min(4/5, b + d)$ and partitioning $(b, c)$ into the
+$4 \times 4 = 16$ piecewise-linear pieces of $\phi_4(b)$ and $\phi_4(c)$ together with the
+$2$ branches of $\min(4/5, b + d)$ and the $2$ sign cases of the inner vertex yield $64$ affine
+modes. In each mode, maximizing $l - \phi_4(b) + \phi_4(c)$ over the $(b, c)$-polytope reduces to
+evaluating a rational function of $d$ at its extreme endpoints $c_{\min}(d), c_{\max}(d)$.
+Multiplying by $(4 - d)(2 - d) > 0$ transforms the slack $\mathrm{RHS} - \mathrm{LHS}$ on every
+subinterval $[d_{\mathrm{lo}}, d_{\mathrm{hi}}] \subseteq [0, 2)$ into a cubic polynomial $P(d)$
+in exact \texttt{Int}-pair arithmetic (\texttt{Q}). Substituting $d = (1 - t)d_{\mathrm{lo}} + t d_{\mathrm{hi}}$
+($t \in [0, 1]$) expresses $P(d) = \sum_{k=0}^{3} \beta_k \binom{3}{k} (1-t)^{3-k} t^k$;
+\id{bernstein3Ok_sound} proves that $\beta_0, \beta_1, \beta_2, \beta_3 \ge 0$ guarantees $P(d) \ge 0$
+everywhere on $[d_{\mathrm{lo}}, d_{\mathrm{hi}}]$. Across all $64$ modes ($44$ feasible modes partitioned
+into $141$ subintervals, $282$ cubics; $20$ infeasible modes with explicit interval emptiness certificates),
+\id{all64_verified} checks every coefficient inside Lean's kernel.
+\end{proof}
+
+\begin{theorem}[Universal Function-Independent Lower Bound ($487{,}729/72{,}240 \approx 6.751509$)]
+\label{thm:nl-lb}
+Let $\Phi : \Q \to \Q$ be \emph{any} function whatsoever (not assumed continuous, monotone, or bounded),
+and suppose $C \in \Q$ satisfies $l \le \Phi(b) - \Phi(c) + C\cdot\frac{2d}{4 - d}$ for every
+$(d, b, c, l)$ obeying~\eqref{eq:split-axioms}. Then (\id{universal_nonlinear_lower_bound}):
+\[
+  C \;\ge\; \frac{487{,}729}{72{,}240} \;\approx\; 6.751508859.
+\]
+Hence the optimal nonlinear slope $C_{\mathrm{nl}}^*$ is strictly separated from the linear optimum $34/5$:
+$487{,}729/72{,}240 \le C_{\mathrm{nl}}^* \le 169/25 < 34/5 < 7$ (\id{strict_linear_vs_nonlinear_separation}).
+\end{theorem}
+
+\begin{proof}
+Instantiate the two valid transitions
+$T_1 = (d_1, b_1, c_1, l_1) = \bigl(0,\, \tfrac{43}{56},\, \tfrac{43}{112},\, \tfrac{43}{56}\bigr)$ and
+$T_2 = (d_2, b_2, c_2, l_2) = \bigl(\tfrac{129}{310},\, \tfrac{43}{112},\, \tfrac{43}{56},\, \tfrac{4}{5}\bigr)$.
+Both satisfy~\eqref{eq:split-axioms}. Summing the two inequalities cancels $\Phi(43/56) - \Phi(43/112)$
+identically, leaving
+\[
+  \frac{43}{56} + \frac{4}{5} \;=\; \frac{439}{280} \;\le\; C \cdot \frac{2 \cdot (129/310)}{4 - 129/310}
+  \;=\; C \cdot \frac{258}{1111},
+\]
+so $C \ge \frac{439 \cdot 1111}{280 \cdot 258} = \frac{487{,}729}{72{,}240}$.
+\end{proof}
+
+\section{Exact Round-2 $\mathrm{SA}_2(H_k)$ Formula and Round-3 $\mathrm{SA}_3(H_3)$ Dual Certificate}
+
+For a $k$-AP hypergraph $H_k(N)$ on $[N]$, the Round-$0$ LP relaxation admits the uniform constant
+solution $x_i = (k-1)/k$. At Round~2 of the Sherali--Adams hierarchy, eliminating edge-local
+lift-and-project variables around a symmetric pair density yields a single rational saddle value.
+
+\begin{theorem}[All-$k$ Exact Round-2 Sherali--Adams Formula]
+\label{thm:sa2}
+For every integer $k \ge 3$, define $N_k = (k-1)(k^2 - 3k + 3)$ and $D_k = k^3 - 3k^2 + 5k - 2$,
+with $R_k = N_k / D_k$. Then (\id{sa2_elimination}, \id{sa2_saddle_witness}, \id{sa2_exact_table}):
+\begin{enumerate}
+  \item Every feasible Round-2 pair $(a, b) \in \Q^2$ satisfying the exact Sherali--Adams envelope
+        inequalities obeys $a \le R_k$, and the explicit witness $(a, b) = (R_k, b_k^*)$ saturates
+        all constraints simultaneously.
+  \item Exact values: $R_3 = 6/13$, $R_4 = 21/34$, $R_5 = 52/73$, $R_6 = 105/136$, $R_7 = 186/229$.
+        In particular, the Frontier Dossier entry ``$21/26$'' for $k=4$ is a typographical error
+        exceeding the true value $21/34$ by $21/26 - 21/34 = 42/221$.
+  \item Strictly monotone and strictly below Round~0: for every $k \ge 3$,
+        $R_k < R_{k+1}$ (\id{sa2_strict_mono_int}, reduced via $u = k - 3$ to positivity of
+        $u^4 + 12u^3 + 53u^2 + 100u + 69 > 0$) and $R_k < (k-1)/k$ (\id{sa2_strictly_below_round0_int}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exact Sherali--Adams hierarchy densities for $H_k$ progression-free hypergraphs.}
+\label{tab:sa}
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+$k$ & Round-$0$ & Round-$2$ $R_k$ & Decimal & Round-$3$ Bracket ($k=3$) \\
+\midrule
+$3$ & $2/3 \approx 0.6667$ & $6/13$ & $0.461538$ & $[952/2475,\, 7776/20165] \approx [0.3846, 0.3856]$ \\
+$4$ & $3/4 = 0.7500$ & $21/34$ & $0.617647$ & --- \\
+$5$ & $4/5 = 0.8000$ & $52/73$ & $0.712329$ & --- \\
+$6$ & $5/6 \approx 0.8333$ & $105/136$ & $0.772059$ & --- \\
+$7$ & $6/7 \approx 0.8571$ & $186/229$ & $0.812227$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Pure-Kernel Round-3 $\mathrm{SA}_3(H_3)$ Dual Certificate ($7{,}776/20{,}165 < 6/13$)]
+\label{thm:sa3}
+Let $a \in \Q$ be the translation-invariant singleton marginal and $y : \mathrm{FinSet}(\Z) \to \Q$ be any
+translation-invariant Round-3 Sherali--Adams pseudo-distribution satisfying the $35$ non-negative
+lifted localizing inequalities encoded in \id{upper35Rows}. Then the exact linear combination of the
+$35$ rows cancels every intermediate moment identically inside Lean's kernel (\id{upper35_sum_identity}):
+\[
+  \sum_{i=1}^{35} w_i \cdot \mathrm{row}_i(a, y) \;=\; 7{,}776 - 20{,}165\,a - 54\,y_{\{0,2,11,23\}}.
+\]
+Since every $w_i > 0$, every $\mathrm{row}_i \ge 0$, and $y_{\{0,2,11,23\}} \ge 0$, it follows
+unconditionally that (\id{sa3_affine_upper_7776_20165}, \id{sa3_refutation_and_hierarchy_chain})
+\[
+  \frac{8}{21} \;<\; \frac{952}{2{,}475} \;\le\; \mathrm{SA}_3(H_3) \;\le\; \frac{7{,}776}{20{,}165} \;<\; \frac{6}{13}.
+\]
+\end{theorem}
+
+\section{Lean 4 Verification Architecture and Honest Boundaries}
+
+The standalone, zero-Mathlib Lean~4.35.0 package \texttt{NonlinearSplitSA3} comprises two modular
+files: \id{NonlinearSplit169_25.lean} (5 main theorems) and \id{SA3Hierarchy.lean}
+(8 main theorems), with all $13$ main declarations verified by Lean~4.35.0
+(\id{-DwarningAsError=true}), fresh-kernel \id{leanchecker --fresh}, and the independent Rust kernel
+\id{nanoda_bin 0.4.19} strictly within \texttt{[propext, Classical.choice, Quot.sound]}
+(zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms), plus an independent Python
+exact-rational oracle (\id{scripts/verify_nonlinear_split_sa3.py}) and live negative tamper rejection.
+
+\medskip
+\noindent\textbf{Honest Verification Boundaries \& Limitations.}
+Erd\H{o}s Problem~\#142 remains open. Our nonlinear charge bound $169/25$ strictly improves the
+universal dyadic-split slope, and our $487{,}729/72{,}240$ lower bound proves that no single-step
+potential $\Phi$ can approach slope $1$ without additional combinatorial axioms. Similarly,
+Theorem~\ref{thm:sa3} certifies the affine Round-3 upper bound $7{,}776/20{,}165$ symbolically from
+the $35$ lifted inequalities, leaving the exact resolution of the remaining $0.000972$ gap to
+$952/2{,}475$ open.
+
+\medskip
+\noindent\textbf{AI-Assistance Disclosure.}
+AI-assisted optimization, symbolic certificate generation, Lean~4 proof engineering, and AMS-\LaTeX{}
+typesetting were performed under the direction and verification oversight of the author
+(Alexander Stephen Donahue). Every formal claim is independently machine-checked by Lean~4.35.0,
+\texttt{leanchecker}, Rust kernel \texttt{nanoda\_bin}, and our independent Python oracle.
+
+\begin{thebibliography}{9}
+\bibitem{atlas}
+A.~S.~Donahue and collaborators, \emph{Erd\H{o}s 142 Atlas and Frontier Dossier}, 2026,
+\url{https://github.com/0thernes/erdos-142-atlas}.
+
+\bibitem{pillar11}
+A.~S.~Donahue, \emph{Exact Sharp Improvement of the Three-Part Dyadic Split Slope from $7$ to
+$34/5$, Full-Axiom Sharpness of $b \le 1$, and the Local-vs.-Global Decoupling Quartet},
+2026, \url{https://github.com/0thernes/erdos142-dyadic-split-slope-decoupling}.
+
+\bibitem{sa}
+H.~D.~Sherali and W.~P.~Adams, \emph{A hierarchy of relaxations between the continuous and convex
+hull representations for zero-one programming problems}, SIAM J.\ Discrete Math.\ \textbf{3}
+(1990), 411--430.
+
+\bibitem{erdos}
+T.~Bloom (ed.), \emph{Erd\H{o}s Problems}, Problem \#142, \url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+
+\end{document}

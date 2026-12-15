@@ -1,0 +1,37 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: NonlinearSplitSA3 ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\13_nonlinear_split_and_sa3_hierarchy
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (1.95s)
+'NonlinearSplitSA3.NonlinearSplit.bernstein3Ok_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.NonlinearSplit.nonlinear_charge_bound_169_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.NonlinearSplit.nonlinear_telescoping_169_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.NonlinearSplit.universal_nonlinear_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.NonlinearSplit.strict_linear_vs_nonlinear_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_saddle_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_exact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_strict_mono_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa2_strictly_below_round0_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.upper35_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa3_affine_upper_7776_20165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearSplitSA3.SA3Hierarchy.sa3_refutation_and_hierarchy_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (1.88s)
+[PASS-PRIOR] leanchecker --fresh NonlinearSplitSA3: exit=0 (verified in prior run, 118.55s)
+[PASS] leanexport (21,192,334 B in 3.07s) -> nanoda_bin 0.4.19 (Rust kernel, 13 decls, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (16.36s)
+       nanoda output: Checked 4793 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 1.66s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition
+[PASS] Independent Python oracle: exit=0 (0.46s)
