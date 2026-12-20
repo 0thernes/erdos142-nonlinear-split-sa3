@@ -6,11 +6,16 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Install elan and Lean 4.35.0
         run: |
@@ -24,7 +29,15 @@ jobs:
 
       - name: Run independent non-Lean oracle
         run: |
-          python3 scripts/verify_nonlinear_split_sa3.py
+          python3 -B -O scripts/verify_nonlinear_split_sa3.py
+
+      - name: Audit solution dependencies, metadata and inventory
+        run: |
+          python3 -B -O scripts/check_release.py
+          tar -xOzf dist/arxiv_submission.tar.gz main.tex | cmp - paper/main.tex
+
+      - name: Check the Bernstein calculation and failing slope
+        run: python3 -B -O scripts/verify_bernstein.py
 
       - name: Verify SHA-256 cryptographic manifest
         run: |

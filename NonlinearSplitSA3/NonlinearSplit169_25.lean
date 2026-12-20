@@ -1,27 +1,4 @@
-/-!
-# Nonlinear Dyadic Split Potential Breakthrough (`169/25 = 6.76 < 34/5 = 6.80 < 7`)
-# & Exact Universal Nonlinear Lower Bound (`487729/72240 ≈ 6.751509`)
-
-Zero-Mathlib Lean 4.35.0 formalization breaking the exact linear-potential optimality
-barrier `34/5 = 6.80` (Pillar 11) via a 4-piece rational nonlinear telescoping potential
-`phi4` with ZERO new combinatorial axioms:
-
-1. **New World-Record Universal Dyadic Split Charge Bound (`169/25 = 6.76 < 34/5`):**
-   Using the continuous 4-piece rational potential `phi4 : Rat → Rat` with knots
-   `(0, 0), (1/2, 1), (7/10, 701/500), (4/5, 8/5), (1, 9/5)`:
-   for ALL `d, b, c, l : Rat` with `0 ≤ d < 2`, `0 ≤ b ≤ 1`, `0 ≤ c ≤ 1`,
-   `(2 - d) * c ≤ b + 2 * d`, `l ≤ 4/5`, `l ≤ b + d`:
-   `l ≤ phi4 b - phi4 c + (169 / 25) * (2 * d / (4 - d))`.
-2. **Exact Universal Dyadic Telescoping Theorem (`9/5 + (169/25) * Δ`):**
-   Preserves the exact `9/5` additive intercept (`phi4 1 = 9/5`) while strictly lowering the
-   universal telescoping slope from `7` (Atlas) and `34/5 = 6.80` (sharp linear optimum) to
-   `169/25 = 6.76`!
-3. **Exact Universal Nonlinear Lower Bound (`487729 / 72240 ≈ 6.751509`):**
-   For **EVERY** function `Φ : Rat → Rat` whatsoever (arbitrary nonlinear or discontinuous!),
-   the 2-step closed cycle `(0, 43/56, 43/112, 43/56)` + `(129/310, 43/112, 43/56, 4/5)`
-   forces `C ≥ 487729 / 72240`, trapping the true nonlinear continuum optimum inside
-   `[487729/72240, 169/25] = [6.751508..., 6.760000]` (width `< 0.0085`).
--/
+/-! A four-piece rational potential at cap 4/5. Its upper slope and the two-step necessary slope differ. -/
 
 namespace NonlinearSplitSA3
 namespace NonlinearSplit
@@ -831,9 +808,7 @@ private theorem checkAll64_lookup (pb pc m : Nat) (hpb : pb < 4) (hpc : pc < 4) 
 
 /-! ## Section 6: Main Theorems -/
 
-/-- **Main Theorem 1 (NEW WORLD RECORD — Nonlinear Dyadic Split Charge Bound `169/25 = 6.76`):**
-    Strictly beats both `three_part_splits` (`7`) AND Pillar 11's sharp linear-potential
-    optimum (`34/5 = 6.80`), with ZERO new combinatorial axioms! -/
+/-- One-step bound for the specified four-piece potential. -/
 theorem nonlinear_charge_bound_169_25 {d b c l : Rat}
     (hd0 : 0 ≤ d) (hd2 : d < 2)
     (hb0 : 0 ≤ b) (hb1 : b ≤ 1)

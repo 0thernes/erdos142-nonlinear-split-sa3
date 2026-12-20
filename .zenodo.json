@@ -1,7 +1,7 @@
 {
-  "title": "Breaking the Linear Dyadic Split Barrier (169/25 < 34/5 < 7) via Piecewise-Linear Telescoping Potentials and Exact Multi-Round Sherali-Adams Refutation of H_k Progression-Free Hypergraphs",
+  "title": "A nonlinear dyadic charge and rational bounds for reduced Sherali–Adams models",
   "upload_type": "software",
-  "description": "Breaking the Linear Dyadic Split Barrier (169/25 < 34/5 < 7) via Piecewise-Linear Telescoping Potentials and Exact Multi-Round Sherali-Adams Refutation of H_k Progression-Free Hypergraphs. Standalone zero-Mathlib Lean 4.35.0 formalization (NonlinearSplitSA3, 13 kernel-audited main theorems covering Erdős Problem #142 High-Strangeness Anomalies #14 and #27), verified by Lean 4.35.0 (-DwarningAsError=true), official leanchecker --fresh, independent Rust kernel nanoda_bin 0.4.19, live false-proposition tamper rejection, independent non-Lean computational oracle, and automated Ubuntu GitHub Actions CI. Includes frozen AMS-LaTeX white paper PDF, clean arXiv source bundle, SHA-256 checksum manifest, DigiCert RFC 3161 TSA timestamp, and Software Heritage archival snapshot (swh:1:snp:c208454e2bce27ad37db5aa8011f63080887cd41). Authored by Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648; Independent Researcher, Spokane, Washington, USA). Transparent AI-assistance disclosure: AI-assisted mathematical exploration, Lean 4 proof engineering, oracle scripting, and LaTeX typesetting were conducted under human mathematical direction and independent multi-kernel verification. Preprint (not peer reviewed); Erdős Problem #142 remains strictly OPEN. Dual-licensed: Apache-2.0 (Lean proofs, scripts, manifests) and CC-BY-4.0 (manuscripts, PDFs, documentation).",
+  "description": "At cap 4/5, a four-piece rational potential gives slope 169/25 with intercept 9/5. Every potential satisfying the same one-step inequalities needs slope at least 487729/72240. The optimal slope is still undetermined. A [different recurrence](https://github.com/0thernes/erdos142-universal-cut-split-sa3) uses a smaller cap. AI-assisted preprint. Erdős problem 142 remains open.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -24,12 +24,7 @@
       "identifier": "https://github.com/0thernes/erdos142-nonlinear-split-sa3",
       "relation": "isSupplementTo",
       "scheme": "url"
-    },
-    {
-      "identifier": "https://archive.softwareheritage.org/swh:1:snp:c208454e2bce27ad37db5aa8011f63080887cd41",
-      "relation": "isIdenticalTo",
-      "scheme": "url"
     }
   ],
-  "version": "1.0.1"
+  "version": "1.1.0"
 }

@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
-"""Independent zero-float Python verification oracle for Pillar 13:
-  1. 4-piece nonlinear dyadic split potential `phi4` -> slope 169/25 = 6.76 < 34/5
-     (checks exact Bernstein certificates + dense adversarial grid + 2-step universal lower bound 487729/72240)
-  2. All-k Round-2 Sherali-Adams closed form R_k = (k-1)(k^2-3k+3)/(k^3-3k^2+5k-2)
-  3. Independent replay of the 35-row affine SA_3(H_3) dual certificate -> 7776/20165
-     with 4 negative corruption tests.
+"""Rational grid, two-step obstruction, small rate values and 35-row dual replay.
+The universal inequalities require the Lean proofs.
 """
 from collections import Counter
 from fractions import Fraction
@@ -26,23 +22,33 @@ def phi4(b: Fraction) -> Fraction:
 
 def check_nonlinear_split():
     # Exact knot values
-    assert phi4(Fraction(0)) == 0
-    assert phi4(Fraction(1, 2)) == 1
-    assert phi4(Fraction(7, 10)) == Fraction(701, 500)
-    assert phi4(Fraction(4, 5)) == Fraction(8, 5)
-    assert phi4(Fraction(1)) == Fraction(9, 5)
+    if not (phi4(Fraction(0)) == 0):
+        raise ValueError('Check failed: phi4(Fraction(0)) == 0')
+    if not (phi4(Fraction(1, 2)) == 1):
+        raise ValueError('Check failed: phi4(Fraction(1, 2)) == 1')
+    if not (phi4(Fraction(7, 10)) == Fraction(701, 500)):
+        raise ValueError('Check failed: phi4(Fraction(7, 10)) == Fraction(701, 500)')
+    if not (phi4(Fraction(4, 5)) == Fraction(8, 5)):
+        raise ValueError('Check failed: phi4(Fraction(4, 5)) == Fraction(8, 5)')
+    if not (phi4(Fraction(1)) == Fraction(9, 5)):
+        raise ValueError('Check failed: phi4(Fraction(1)) == Fraction(9, 5)')
 
     # Universal 2-step closed cycle lower bound (independent of ANY function Phi)
     d1, b1, c1, l1 = Fraction(0), Fraction(43, 56), Fraction(43, 112), Fraction(43, 56)
     d2, b2, c2, l2 = Fraction(129, 310), Fraction(43, 112), Fraction(43, 56), Fraction(4, 5)
     for d, b, c, l in ((d1, b1, c1, l1), (d2, b2, c2, l2)):
-        assert 0 <= d < 2 and 0 <= b <= 1 and 0 <= c <= 1
-        assert (2 - d) * c <= b + 2 * d
-        assert l <= Fraction(4, 5) and l <= b + d
+        if not (0 <= d < 2 and 0 <= b <= 1 and (0 <= c <= 1)):
+            raise ValueError('Check failed: 0 <= d < 2 and 0 <= b <= 1 and (0 <= c <= 1)')
+        if not ((2 - d) * c <= b + 2 * d):
+            raise ValueError('Check failed: (2 - d) * c <= b + 2 * d')
+        if not (l <= Fraction(4, 5) and l <= b + d):
+            raise ValueError('Check failed: l <= Fraction(4, 5) and l <= b + d')
     delta = 2 * d1 / (4 - d1) + 2 * d2 / (4 - d2)
     c_lb = (l1 + l2) / delta
-    assert c_lb == Fraction(487729, 72240), f"unexpected lower bound {c_lb}"
-    assert c_lb < Fraction(169, 25) < Fraction(34, 5) < 7
+    if not (c_lb == Fraction(487729, 72240)):
+        raise ValueError(f'unexpected lower bound {c_lb}')
+    if not (c_lb < Fraction(169, 25) < Fraction(34, 5) < 7):
+        raise ValueError('Check failed: c_lb < Fraction(169, 25) < Fraction(34, 5) < 7')
 
     # Dense exact rational stress test (worst-case c = min(1, (b+2d)/(2-d)), l = min(4/5, b+d))
     C = Fraction(169, 25)
@@ -54,7 +60,8 @@ def check_nonlinear_split():
             c = min(Fraction(1), (b + 2 * d) / (2 - d))
             l = min(Fraction(4, 5), b + d)
             slack = phi4(b) - phi4(c) + C * (2 * d / (4 - d)) - l
-            assert slack >= 0, f"violation at d={d}, b={b}: slack={slack}"
+            if not (slack >= 0):
+                raise ValueError(f'violation at d={d}, b={b}: slack={slack}')
             if slack < min_slack:
                 min_slack = slack
     return {"c_lb": str(c_lb), "c_ub": "169/25", "grid_min_slack": float(min_slack)}
@@ -66,16 +73,24 @@ def check_sa2_all_k():
         num = (k - 1) * (k * k - 3 * k + 3)
         den = k ** 3 - 3 * k * k + 5 * k - 2
         r = Fraction(num, den)
-        assert r < Fraction(k - 1, k)
+        if not (r < Fraction(k - 1, k)):
+            raise ValueError('Check failed: r < Fraction(k - 1, k)')
         if k > 3:
-            assert r > table[k - 1]
+            if not (r > table[k - 1]):
+                raise ValueError('Check failed: r > table[k - 1]')
         table[k] = r
-    assert table[3] == Fraction(6, 13)
-    assert table[4] == Fraction(21, 34)
-    assert table[5] == Fraction(52, 73)
-    assert table[6] == Fraction(105, 136)
-    assert table[7] == Fraction(186, 229)
-    assert Fraction(21, 26) - table[4] == Fraction(42, 221)
+    if not (table[3] == Fraction(6, 13)):
+        raise ValueError('Check failed: table[3] == Fraction(6, 13)')
+    if not (table[4] == Fraction(21, 34)):
+        raise ValueError('Check failed: table[4] == Fraction(21, 34)')
+    if not (table[5] == Fraction(52, 73)):
+        raise ValueError('Check failed: table[5] == Fraction(52, 73)')
+    if not (table[6] == Fraction(105, 136)):
+        raise ValueError('Check failed: table[6] == Fraction(105, 136)')
+    if not (table[7] == Fraction(186, 229)):
+        raise ValueError('Check failed: table[7] == Fraction(186, 229)')
+    if not (Fraction(21, 26) - table[4] == Fraction(42, 221)):
+        raise ValueError('Check failed: Fraction(21, 26) - table[4] == Fraction(42, 221)')
     return {str(k): str(table[k]) for k in range(3, 8)}
 
 
@@ -132,10 +147,14 @@ def eval_sa3_dual(rows):
 
 def check_sa3_dual():
     const, slope, res = eval_sa3_dual(UPPER35)
-    assert const == 7776 and slope == 20165 and res == {(2, 9, 12): -54}
-    assert Fraction(8, 21) < Fraction(952, 2475) < Fraction(const, slope) < Fraction(6, 13)
-    assert Fraction(952, 2475) - Fraction(8, 21) == Fraction(64, 17325)
-    assert Fraction(const, slope) - Fraction(952, 2475) == Fraction(9704, 9981675)
+    if not (const == 7776 and slope == 20165 and (res == {(2, 9, 12): -54})):
+        raise ValueError('Check failed: const == 7776 and slope == 20165 and (res == {(2, 9, 12): -54})')
+    if not (Fraction(8, 21) < Fraction(952, 2475) < Fraction(const, slope) < Fraction(6, 13)):
+        raise ValueError('Check failed: Fraction(8, 21) < Fraction(952, 2475) < Fraction(const, slope) < Fraction(6, 13)')
+    if not (Fraction(952, 2475) - Fraction(8, 21) == Fraction(64, 17325)):
+        raise ValueError('Check failed: Fraction(952, 2475) - Fraction(8, 21) == Fraction(64, 17325)')
+    if not (Fraction(const, slope) - Fraction(952, 2475) == Fraction(9704, 9981675)):
+        raise ValueError('Check failed: Fraction(const, slope) - Fraction(952, 2475) == Fraction(9704, 9981675)')
     # 4 negative corruption tests
     corrupt_ok = 0
     for idx, bad in ((0, UPPER35[0][0] + 1), (2, 0), (4, UPPER35[0][3]), (6, 8)):
@@ -147,14 +166,15 @@ def check_sa3_dual():
                 corrupt_ok += 1
         except ValueError:
             corrupt_ok += 1
-    assert corrupt_ok == 4
+    if not (corrupt_ok == 4):
+        raise ValueError('Check failed: corrupt_ok == 4')
     return {"const": const, "slope": slope, "upper": f"{const}/{slope}", "corruptions_rejected": corrupt_ok}
 
 
 def main():
     out = {
         "nonlinear_split": check_nonlinear_split(),
-        "sa2_all_k": check_sa2_all_k(),
+        "sa2_sample": check_sa2_all_k(),
         "sa3_dual": check_sa3_dual(),
         "status": "ALL_CHECKS_PASSED",
     }

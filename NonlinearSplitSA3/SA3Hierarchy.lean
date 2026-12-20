@@ -1,28 +1,4 @@
-/-!
-# Sherali–Adams Round-2 All-`k` Law & Pure-Kernel 35-Row Round-3 Dual (`7776/20165`)
-
-Zero-Mathlib Lean 4.35.0 formalization (ZERO `Classical.choice`, strictly `[propext, Quot.sound]`!)
-covering Anomaly #27 of the Erdős #142 High-Strangeness Frontier:
-
-1. **All-`k` Round-2 Sherali–Adams Exact Law (`SA_2(H_k)`):**
-   - Exact closed-form rational occupancy `R_k = (k-1)(k^2 - 3k + 3) / (k^3 - 3k^2 + 5k - 2)`
-     via exact algebraic elimination (`C(k)*L - D(k)*U = (k-1)*(Q(k)*p - D(k)*m)`).
-   - Strict monotonicity `R_k < R_{k+1}` and strict improvement `R_k < (k-1)/k` over
-     Round-0 edge LP for every integer `k ≥ 3`.
-   - Exact table `k = 3 → 6/13`, `k = 4 → 21/34` (explicitly correcting the Dossier
-     typographical value `21/26` by `49/221`), `k = 5 → 52/73`, `k = 6 → 105/136`, `k = 7 → 186/229`.
-2. **Pure-Kernel Soundness & Replay of the 35-Row Affine `SA_3(H_3)` Dual (`7776/20165`):**
-   - Formalizes `AffineSA3State` (affine + reversal invariant Round-3 Sherali–Adams
-     pseudo-expectation vanishing on every set containing a 3-AP).
-   - Proves soundness of symbolic canonical-shape cancellation for arbitrary weighted lists
-     of valid 3-literal edge lifts (ZERO `Classical.choice`!).
-   - Certifies the exact 35-row integer dual on `[0, 30]` inside Lean's kernel:
-     `sum = 7776 - 20165 * a - 54 * y(0, 2, 11, 23)`, proving `a ≤ 7776 / 20165`.
-3. **Exact `8/21` Refutation & Hierarchy Separation:**
-   - `8/21 < 952/2475 < 7776/20165 < 6/13 < 4/7 < 2/3`,
-   - exact excess `952/2475 - 8/21 = 64/17325`,
-   - exact open bracket width `7776/20165 - 952/2475 = 9704/9981675 < 1/1000`.
--/
+/-! Polynomial identities for a reduced two-constraint system and a weighted inequality on AffineSA3State. The fraction comparisons supply no primal witness. -/
 
 namespace NonlinearSplitSA3
 namespace SA3Hierarchy
@@ -161,12 +137,7 @@ def canonicalShape (s : List Nat) : Option (List Nat) :=
       let qr := q.reverse
       some (if lexLt qr q then qr else q)
 
-/-- An affine- and reflection-invariant Sherali–Adams level-3 pseudo-expectation
-    represented directly by its canonical-shape values `val : List Nat → Rat`.
-    - `val [] = 1` (normalization),
-    - `val [0] = a` (singleton density),
-    - `val [2, 9, 12] ≥ 0` (nonnegativity of the residual 4-point moment `y(0,2,11,23)`),
-    - Every lifted 3-AP edge inequality (`weight > 0`) evaluates to `≥ 0`. -/
+/-- Normalized rational values indexed by canonical shapes. Assume a nonnegative residual and all valid lift inequalities. -/
 structure LiftedRow where
   weight : Int
   a : Nat
@@ -481,10 +452,7 @@ theorem sa3_affine_upper_7776_20165 (S : AffineSA3State) :
   have hres := S.h_res_nonneg
   grind
 
-/-- **Main Theorem 5 (Strict `8/21` Refutation & Complete Sherali–Adams Hierarchy Chain):**
-    `8/21 < 952/2475 < 7776/20165 < 6/13 < 4/7 < 2/3`,
-    exact refutation excess `952/2475 - 8/21 = 64/17325`,
-    and exact bracket width `7776/20165 - 952/2475 = 9704/9981675 < 1/1000`. -/
+/-- Arithmetic comparisons of rational numbers. Feasibility of 952/2475 is a separate question. -/
 theorem sa3_refutation_and_hierarchy_chain :
     (8 : Rat) / 21 < 952 / 2475 ∧
     (952 : Rat) / 2475 - 8 / 21 = 64 / 17325 ∧

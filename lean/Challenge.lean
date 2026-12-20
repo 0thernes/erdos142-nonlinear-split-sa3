@@ -5,7 +5,7 @@ namespace Challenge
 open NonlinearSplitSA3.NonlinearSplit
 open NonlinearSplitSA3.SA3Hierarchy
 
-/-- 1. Nonlinear Dyadic Split World Record (`169/25 = 6.76 < 34/5`) + Universal Lower Bound (`487729/72240`). -/
+/-- Four-piece bound and necessary slope at cap 4/5. -/
 theorem nonlinear_dyadic_split_record :
     (∀ d b c l : Rat,
       0 ≤ d → d < 2 → 0 ≤ b → b ≤ 1 → 0 ≤ c → c ≤ 1 →
@@ -20,7 +20,7 @@ theorem nonlinear_dyadic_split_record :
     ((487729 : Rat) / 72240 < 169 / 25 ∧ (169 : Rat) / 25 < 34 / 5 ∧ (34 : Rat) / 5 < 7) := by
   sorry
 
-/-- 2. Pure-Kernel `SA_3(H_3) ≤ 7776/20165` + `8/21` Refutation + All-`k` `SA_2` Law. -/
+/-- Conditional upper bound and comparisons of rational rates. -/
 theorem sa3_dual_and_allk_sa2 :
     (∀ S : AffineSA3State, S.a ≤ (7776 : Rat) / 20165) ∧
     (∀ k : Int, 3 ≤ k → sa2Num k * sa2Q (k + 1) < sa2Num (k + 1) * sa2Q k) ∧

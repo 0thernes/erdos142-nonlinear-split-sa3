@@ -1,6 +1,9 @@
+Historical run only. Two machine paths have been redacted.
+The Rust output records a pretty-printer error. See REPLICATION.md for the current tests.
+
 === MULTI-KERNEL VERIFICATION RECEIPT: NonlinearSplitSA3 ===
-Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\13_nonlinear_split_and_sa3_hierarchy
-Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+Package: NonlinearSplitSA3
+Toolchain: Lean 4.35.0
 [PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (1.95s)
 'NonlinearSplitSA3.NonlinearSplit.bernstein3Ok_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonlinearSplitSA3.NonlinearSplit.nonlinear_charge_bound_169_25' depends on axioms: [propext,
